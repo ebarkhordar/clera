@@ -33,6 +33,13 @@ def _effective_backend() -> tuple[str, bool]:
         if settings.anthropic_api_key:
             return f"Anthropic API ({settings.model_fast} / {settings.model_best})", True
         return "Anthropic API requested but no key — placeholder", False
+    if choice == "openai" or (
+        choice == "auto" and (settings.openai_api_key or settings.openai_base_url)
+    ):
+        if settings.openai_api_key or settings.openai_base_url:
+            endpoint = settings.openai_base_url or "OpenAI"
+            return f"OpenAI-compatible API ({endpoint})", True
+        return "OpenAI-compatible API requested but not configured — placeholder", False
     if choice in ("cli", "auto") and ClaudeCLIProvider().live:
         return "Claude CLI (uses your Claude Code auth)", True
     return "placeholder (no API key, no CLI)", False

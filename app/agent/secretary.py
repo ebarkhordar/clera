@@ -15,6 +15,7 @@ from app.agent.prompts import (
 from app.agent.providers.anthropic_provider import AnthropicProvider
 from app.agent.providers.base import Completion, Provider
 from app.agent.providers.claude_cli_provider import ClaudeCLIProvider
+from app.agent.providers.openai_provider import OpenAIProvider
 from app.billing.meter import Usage, price
 from app.config import settings
 from app.store.models import Message
@@ -50,10 +51,14 @@ def _select_provider() -> Provider:
         return AnthropicProvider()
     if choice == "cli":
         return ClaudeCLIProvider()
+    if choice == "openai":
+        return OpenAIProvider()
 
     # auto: prefer an API key, then the Claude CLI, else placeholder (Anthropic).
     if settings.anthropic_api_key:
         return AnthropicProvider()
+    if settings.openai_api_key or settings.openai_base_url:
+        return OpenAIProvider()
     cli = ClaudeCLIProvider()
     if cli.live:
         return cli
