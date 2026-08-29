@@ -60,12 +60,12 @@ class Settings(BaseSettings):
     digest_hour: int = 21
 
     # LLM providers
-    # "auto" picks: Anthropic API if a key is set, else the Claude CLI if
-    # installed, else a safe placeholder. Force one with "anthropic" or "cli".
-    llm_provider: str = "auto"  # "auto" | "anthropic" | "cli"
+    # "auto" picks a configured API before the Claude CLI.
+    llm_provider: str = "auto"  # "auto" | "anthropic" | "openai" | "cli"
     claude_cli_path: str = "claude"
     anthropic_api_key: str = ""
     openai_api_key: str = ""
+    openai_base_url: str = ""
 
     # Model tiers
     model_best: str = "claude-opus-4-8"

@@ -224,7 +224,7 @@ app/
     prompts.py     Voice-matching and safety prompts
     transcribe.py  Local voice transcription (mlx-whisper, ffmpeg-free)
     vision.py      Photo description (Claude vision)
-    providers/     Pluggable LLM backends (Anthropic API, Claude CLI)
+    providers/     Pluggable LLM backends (Anthropic, OpenAI-compatible, Claude CLI)
   policy/          Engagement rules: enabled, paused, hours, allowlist, staleness
   billing/         Token pricing and per-reply cost estimates
   store/           SQLite (with migrations) / in-memory, behind one small API
