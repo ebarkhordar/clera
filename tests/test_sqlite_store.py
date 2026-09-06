@@ -86,6 +86,18 @@ def test_recent_messages_limit_keeps_latest_oldest_first():
     assert [m.text for m in msgs] == ["m2", "m3", "m4"]
 
 
+def test_message_lookup_and_in_place_text_update():
+    store.record_message("bc1", 100, "in", 5, "[voice] (from export, no transcript)", 1)
+    message = store.get_message("bc1", 100, 1)
+    assert message is not None and message.text.startswith("[voice]")
+
+    assert store.update_message_text(
+        "bc1", 100, 1, "[voice] (from export, no transcript)", "[voice] heard"
+    )
+    assert store.get_message("bc1", 100, 1).text == "[voice] heard"
+    assert not store.update_message_text("bc1", 100, 1, "missing", "ignored")
+
+
 def test_contact_bump_preserves_name_and_counts():
     c = store.bump_contact("bc1", 100, name="Amir", ts=1)
     assert c.message_count == 1 and c.name == "Amir"

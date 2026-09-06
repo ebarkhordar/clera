@@ -182,6 +182,38 @@ def has_message(business_connection_id: str, chat_id: int, ts: int, text: str) -
     )
 
 
+def get_message(business_connection_id: str, chat_id: int, ts: int) -> Message | None:
+    with _lock:
+        for message in reversed(_messages):
+            if (
+                message.business_connection_id == business_connection_id
+                and message.chat_id == chat_id
+                and message.ts == ts
+            ):
+                return message
+    return None
+
+
+def update_message_text(
+    business_connection_id: str,
+    chat_id: int,
+    ts: int,
+    old_text: str,
+    new_text: str,
+) -> bool:
+    with _lock:
+        for message in reversed(_messages):
+            if (
+                message.business_connection_id == business_connection_id
+                and message.chat_id == chat_id
+                and message.ts == ts
+                and message.text == old_text
+            ):
+                message.text = new_text
+                return True
+    return False
+
+
 def recent_messages(business_connection_id: str, chat_id: int, limit: int) -> list[Message]:
     thread = [
         m

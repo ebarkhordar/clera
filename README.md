@@ -126,6 +126,10 @@ Trust is earned in stages; each stage is one command.
    Telegram Desktop (*Settings → Advanced → Export Telegram data*, JSON) and run
    `python -m app.import_export result.json`. Years of conversations become the
    secretary's memory in one shot; re-running is safe (duplicates are skipped).
+   With the optional local voice dependencies installed, add `--transcribe` to
+   process the export's `voice_messages/` files and replace voice stubs in place.
+   Each successful transcript is saved immediately, so an interrupted run can
+   resume without repeating completed files.
 2. **Collect** — run with `COLLECT_ONLY=true` for a few days. Clera records every covered
    message (voice included) and does nothing else: no LLM calls, no replies, no cost.
 3. **Backfill** — `python -m app.backfill` builds a profile for every contact from the

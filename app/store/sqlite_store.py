@@ -383,6 +383,46 @@ def has_message(business_connection_id: str, chat_id: int, ts: int, text: str) -
     return row is not None
 
 
+def get_message(business_connection_id: str, chat_id: int, ts: int) -> Message | None:
+    row = (
+        _c()
+        .execute(
+            "SELECT * FROM messages WHERE business_connection_id = ? AND chat_id = ? "
+            "AND ts = ? ORDER BY id DESC LIMIT 1",
+            (business_connection_id, chat_id, ts),
+        )
+        .fetchone()
+    )
+    if row is None:
+        return None
+    return Message(
+        business_connection_id=row["business_connection_id"],
+        chat_id=row["chat_id"],
+        direction=row["direction"],
+        sender_id=row["sender_id"],
+        text=row["text"],
+        ts=row["ts"],
+    )
+
+
+def update_message_text(
+    business_connection_id: str,
+    chat_id: int,
+    ts: int,
+    old_text: str,
+    new_text: str,
+) -> bool:
+    with _lock:
+        conn = _c()
+        cur = conn.execute(
+            "UPDATE messages SET text = ? WHERE business_connection_id = ? "
+            "AND chat_id = ? AND ts = ? AND text = ?",
+            (new_text, business_connection_id, chat_id, ts, old_text),
+        )
+        conn.commit()
+        return cur.rowcount > 0
+
+
 def recent_messages(business_connection_id: str, chat_id: int, limit: int) -> list[Message]:
     """Return up to `limit` most recent messages for a thread, oldest first."""
     rows = (
