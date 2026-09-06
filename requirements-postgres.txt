@@ -1,0 +1,2 @@
+# Optional PostgreSQL backend for multi-user deployments.
+psycopg[binary]>=3.2,<4

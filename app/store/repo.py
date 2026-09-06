@@ -11,6 +11,8 @@ from app.config import settings
 
 if settings.store_backend == "memory":
     from app.store import memory_store as _impl
+elif settings.store_backend == "postgres":
+    from app.store import postgres_store as _impl
 else:
     from app.store import sqlite_store as _impl
 

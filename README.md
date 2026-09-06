@@ -165,7 +165,8 @@ Everything is environment-driven (loaded from `.env`; see
 | `DIGEST_HOUR` | `21` | Local hour for the daily digest; `-1` disables |
 | `STALE_AFTER_SECONDS` | `300` | Never answer backlog messages older than this |
 | `NOTIFY_AUTO_REPLIES` | `true` | Echo each auto-sent reply to your control chat |
-| `STORE_BACKEND` | `sqlite` | `sqlite` (persistent) or `memory` (tests) |
+| `STORE_BACKEND` | `sqlite` | `sqlite` (persistent), `postgres` (multi-user), or `memory` (tests) |
+| `POSTGRES_DSN` | — | PostgreSQL connection string when `STORE_BACKEND=postgres` |
 | `COST_MARKUP` | `2.5` | Multiplier on raw token cost in the per-reply estimate |
 
 ## Deployment

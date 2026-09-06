@@ -26,8 +26,9 @@ class Settings(BaseSettings):
         return v
 
     # Storage
-    store_backend: str = "sqlite"  # "sqlite" | "memory"
+    store_backend: str = "sqlite"  # "sqlite" | "memory" | "postgres"
     sqlite_path: str = "data/clera.db"
+    postgres_dsn: str = ""
 
     # Memory
     history_limit: int = 20  # messages of thread history included in a draft
