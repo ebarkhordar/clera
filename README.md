@@ -98,7 +98,7 @@ Two properties make the replies convincing and safe:
 | Bot token | Free, from [@BotFather](https://t.me/BotFather) |
 | Telegram Premium | Required on the account you connect (Business connections are a Premium feature) |
 | `ANTHROPIC_API_KEY` | Optional — enables replies. Without it Clera never auto-sends; it records and escalates only |
-| Apple Silicon | Optional — enables local voice-note transcription (`requirements-voice.txt`) |
+| Voice-capable host | Optional — install `requirements-voice.txt`; MLX is used on Apple Silicon and faster-whisper on Linux/Windows |
 
 ## Quick start
 
@@ -222,7 +222,7 @@ app/
   agent/
     secretary.py   Draft replies + contact profiles; reply/silent/notify protocol
     prompts.py     Voice-matching and safety prompts
-    transcribe.py  Local voice transcription (mlx-whisper, ffmpeg-free)
+    transcribe.py  Local voice transcription (MLX or faster-whisper, ffmpeg-free)
     vision.py      Photo description (Claude vision)
     providers/     Pluggable LLM backends (Anthropic API, Claude CLI)
   policy/          Engagement rules: enabled, paused, hours, allowlist, staleness

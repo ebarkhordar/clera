@@ -26,6 +26,10 @@ sudo systemctl enable --now clera
 journalctl -u clera -f
 ```
 
+Install the optional voice dependencies to transcribe locally on Linux:
+`pip install -r requirements-voice.txt`. The faster-whisper backend selects a
+GPU automatically when one is available and otherwise uses the CPU.
+
 ## Docker
 
 ```bash
@@ -34,8 +38,9 @@ docker run -d --name clera --restart unless-stopped \
   --env-file .env -v clera-data:/clera/data clera
 ```
 
-Note: local voice transcription (mlx-whisper) is Apple-Silicon-only, so inside
-Docker voice notes are recorded without transcripts. Everything else works.
+The base Docker image does not install optional voice dependencies. To enable
+local transcription in Docker, add `pip install -r requirements-voice.txt` to
+the image build; faster-whisper supports Linux CPU and CUDA hosts.
 
 ## Modes
 

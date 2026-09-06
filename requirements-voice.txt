@@ -1,5 +1,6 @@
-# Local voice-note transcription — Apple Silicon only (mlx).
-# On Linux/Docker, skip this file; voice notes are recorded without transcript.
-mlx-whisper>=0.4
+# Local voice-note transcription. Install this optional file on hosts that
+# should transcribe voice notes locally; the model is fetched on first use.
+faster-whisper>=1.1,<2
+mlx-whisper>=0.4; sys_platform == "darwin" and platform_machine == "arm64"
 soundfile>=0.12
 scipy>=1.11

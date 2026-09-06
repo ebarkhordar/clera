@@ -54,6 +54,9 @@ class Settings(BaseSettings):
     # Local voice-note transcription (mlx-whisper model, fetched from HF on
     # first use). large-v3-turbo is fast on Apple Silicon and strong on Persian.
     whisper_model: str = "mlx-community/whisper-large-v3-turbo"
+    # Linux/Windows fallback model used by faster-whisper when mlx-whisper is
+    # unavailable. This is fetched from Hugging Face and cached on first use.
+    faster_whisper_model: str = "large-v3"
 
     # Hour (local time, 0-23) at which the daily digest is sent to the owner.
     # Set to -1 to disable the scheduled digest (/digest still works on demand).
